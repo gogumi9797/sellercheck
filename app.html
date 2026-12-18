@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진단 도구 — 셀러체크</title>
+<meta name="description" content="리뷰를 붙여넣으면 답글 초안과 상세페이지에서 고칠 곳을 보여줍니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">셀러<span>체크</span></a>
+    <nav>
+      <a href="index.html">소개</a>
+      <a href="terms.html">이용약관</a>
+      <a href="privacy.html">개인정보</a>
+      <span id="quota" style="font-weight:700;color:var(--green-d)">무료 3회 남음</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="app-head">
+    <span class="kicker">무료 체험 · 서버 전송 없음</span>
+    <h1>리뷰·상세페이지 점검</h1>
+    <p class="sub" style="margin-bottom:0">붙여넣고 버튼을 누르면 끝입니다. 입력한 내용은 이 브라우저 밖으로 나가지 않습니다.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-review" aria-selected="true" aria-controls="panel-review">리뷰 분석</button>
+    <button class="tab" role="tab" id="tab-listing" aria-selected="false" aria-controls="panel-listing">상세페이지 점검</button>
+  </div>
+
+  <section class="panel active" id="panel-review" role="tabpanel" aria-labelledby="tab-review">
+    <div class="field">
+      <label for="reviews">리뷰 붙여넣기 <span class="hint">한 리뷰씩 줄바꿈 또는 빈 줄로 구분 · 별점이 있으면 함께</span></label>
+      <textarea id="reviews" placeholder="★1 배송이 너무 늦어서 결국 다른 데서 다시 샀어요.
+사이즈가 생각보다 작아서 반품하려고요.
+색상이 사진과 달라요."></textarea>
+    </div>
+    <div class="row">
+      <button class="btn" id="run-review">분석하기</button>
+      <button class="btn ghost small" id="sample-review">예시 리뷰 넣어 보기</button>
+      <button class="btn ghost small" id="clear-review">지우기</button>
+      <span class="note" style="margin-left:auto;padding:8px 12px" id="review-count">0자</span>
+    </div>
+    <div id="review-result" class="result"></div>
+  </section>
+
+  <section class="panel" id="panel-listing" role="tabpanel" aria-labelledby="tab-listing">
+    <div class="field">
+      <label for="l-title">상품명(제목)</label>
+      <input type="text" id="l-title" placeholder="예: 국산 무선 청소기 2종 노즐 포함 화이트">
+    </div>
+    <div class="field">
+      <label for="l-body">상세페이지 본문 <span class="hint">치수·재질·배송·교환 안내가 들어 있는 그대로 붙여넣으세요</span></label>
+      <textarea id="l-body" placeholder="상세페이지 설명 전체를 붙여넣으세요."></textarea>
+    </div>
+    <div class="grid c2" style="margin-bottom:16px">
+      <div class="field" style="margin:0">
+        <label for="l-price">판매가 <span class="hint">숫자만</span></label>
+        <input type="text" id="l-price" placeholder="39900">
+      </div>
+      <div class="field" style="margin:0">
+        <label for="l-images">등록한 이미지 수</label>
+        <input type="number" id="l-images" min="0" max="50" placeholder="7">
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="run-listing">점검하기</button>
+      <button class="btn ghost small" id="sample-listing">예시로 보기</button>
+      <button class="btn ghost small" id="clear-listing">지우기</button>
+    </div>
+    <div id="listing-result" class="result"></div>
+  </section>
+
+  <section class="tight">
+    <div class="note">
+      <b>알아 두세요.</b> 분석은 규칙 기반입니다. 리뷰의 뉘앙스(반어법, 오타, 여러 제품이 섞인 리뷰)를
+      완벽히 이해하지는 못합니다. 답글 초안은 <b>[브랜드명]·[날짜]·[사이즈]</b> 같은 대괄호를 실제 정보로 바꾼 뒤
+      읽어 보고 보내세요. 환불·보상 금액은 반드시 직접 결정하셔야 합니다.
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="index.html">소개</a>
+      <a href="terms.html">이용약관</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p style="margin:0">셀러체크 v1 — 입력한 데이터는 브라우저에서만 처리됩니다. 새로고침하면 사라집니다.</p>
+  </div>
+</footer>
+
+<div class="modal-bg" id="paywall" role="dialog" aria-modal="true" aria-labelledby="paywall-title">
+  <div class="modal">
+    <h3 id="paywall-title">오늘의 무료 3회를 모두 썼습니다</h3>
+    <p>구독(월 29,900원)으로 무제한 사용할 수 있습니다. 결제는 <b>페이앱 정기결제</b>로 연결될 예정이며,
+       현재는 준비 중입니다. 결제 정보를 미리 받지 않습니다.</p>
+    <p style="font-size:13px;background:var(--sand);padding:10px 12px;border-radius:8px">
+      준비 상태: 결제 연동 대기 · 사업자 정보 표기 대기 · 이용약관 v1 확정
+    </p>
+    <div class="row end">
+      <button class="btn ghost" id="paywall-close">닫기</button>
+      <button class="btn" id="paywall-subscribe" disabled>구독하기 (준비 중)</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
