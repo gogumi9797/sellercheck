@@ -30,7 +30,7 @@
 
   function trackRun(path, title) {
     if (window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({ path: path, title: title, event: true });
+      window.goatcounter.count({ path: path, title: title, event: true, no_session: true });
     }
   }
 
