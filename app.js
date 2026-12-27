@@ -28,6 +28,12 @@
 
   function left() { return Math.max(0, FREE_PER_DAY - usage().count); }
 
+  function trackRun(path, title) {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: path, title: title, event: true });
+    }
+  }
+
   function renderQuota() {
     var el = $('#quota');
     if (!el) return;
@@ -169,6 +175,7 @@
     var r = window.SSCore.analyzeReviews(text);
     $('#review-result').innerHTML = renderReview(r);
     bump();
+    trackRun('run-review', '리뷰 진단 실행');
     bindCopy();
     $('#review-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -243,6 +250,7 @@
     });
     $('#listing-result').innerHTML = renderListing(res);
     bump();
+    trackRun('run-listing', '상세페이지 점검 실행');
     $('#listing-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
